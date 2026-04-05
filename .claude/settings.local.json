@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//d D:/Study/ISEOULU/**)",
+      "Bash(pnpm ls:*)",
+      "Bash(pnpm add:*)"
+    ]
+  }
+}

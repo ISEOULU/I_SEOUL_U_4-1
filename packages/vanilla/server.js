@@ -1,31 +1,21 @@
 import express from "express";
+import fs from "fs";
+import { render } from "./src/main-server.js";
 
-const prod = process.env.NODE_ENV === "production";
+// const prod = process.env.NODE_ENV === "production";
 const port = process.env.PORT || 5173;
-const base = process.env.BASE || (prod ? "/front_7th_chapter4-1/vanilla/" : "/");
+// const base = process.env.BASE || (prod ? "/front_7th_chapter4-1/vanilla/" : "/");
 
 const app = express();
 
-const render = () => {
-  return `<div>안녕하세요</div>`;
-};
+app.get("*all", async (req, res) => {
+  const template = fs.readFileSync("./index.html", "utf-8");
 
-app.get("*all", (req, res) => {
-  res.send(
-    `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vanilla Javascript SSR</title>
-</head>
-<body>
-<div id="app">${render()}</div>
-</body>
-</html>
-  `.trim(),
-  );
+  const rendered = await render(req.url);
+
+  const html = template.replace("<!--app-head-->", rendered.head).replace("<!--app-html-->", rendered.html);
+
+  res.send(html);
 });
 
 // Start http server
